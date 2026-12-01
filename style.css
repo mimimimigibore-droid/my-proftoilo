@@ -195,6 +195,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-art-three { background: #dce1d5; }
 .project-art-four { background: var(--ink); color: var(--white); }
 .project-art-five { background: var(--green); }
+.project-art-six { background: #e8ecf7; }
 .bus-ticket, .sims-illustration, .voting-illustration, .crop-illustration { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.1rem; }
 .bus-ticket { width: 68%; border: 1px dashed var(--ink); background: var(--white); box-shadow: 8px 8px 0 rgb(32 37 34 / 15%); transform: rotate(-4deg); }
 .bus-ticket span, .bus-ticket i, .crop-illustration i, .sims-illustration > span, .voting-illustration > span, .voting-illustration i { font: 400 0.56rem var(--font-mono); font-style: normal; }
@@ -280,12 +281,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
     font: 600 1.3rem var(--font-display); }
 .project-card > p {
      min-height: 5.1rem; margin: 0; color: var(--ink-soft); font-size: 0.85rem; }
+.project-links {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 0.45rem 1.15rem;
+     margin-top: 1rem; }
 .project-link {
      display: inline-flex; 
      gap: 0.7rem; margin-top: 
      1rem; font-size: 0.76rem; 
      font-weight: 600; 
      transition: color 180ms ease; }
+.project-links .project-link {
+     margin-top: 0; }
 
 .education {
      background: var(--paper-deep); }
