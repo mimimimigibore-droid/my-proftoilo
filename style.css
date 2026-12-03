@@ -509,3 +509,66 @@ transform: rotate(360deg); } }
   .contact-footer { flex-wrap: wrap; font-size: 0.54rem; }
   .site-footer { font-size: 0.62rem; }
 }
+
+.hero,
+.about,
+.skills,
+.projects,
+.education,
+.services,
+.cv-section,
+.contact,
+.site-footer {
+    background: #0b0f19;
+    color: #f3f5fa;
+}
+
+.about-note,
+.service-card,
+.cv-panel {
+    color: var(--ink);
+}
+
+.about-copy p,
+.about-copy .about-lede,
+.fact-label,
+.skills .eyebrow,
+.skills .skills-intro,
+.skill-number,
+.skill-type,
+.projects .heading-aside,
+.project-meta,
+.project-card > p,
+.education-intro,
+.education-date,
+.education-entry p,
+.contact-top .eyebrow,
+.contact-top > p:last-child,
+.contact-form input::placeholder,
+.contact-form textarea::placeholder,
+.form-status,
+.site-footer {
+    color: #c0c8d6;
+}
+
+.skills-foot {
+    color: var(--green);
+}
+
+.contact-links a {
+    border-color: rgb(243 245 250 / 50%);
+}
+
+.contact-form input,
+.contact-form textarea {
+    border-bottom-color: rgb(243 245 250 / 50%);
+    color: #f3f5fa;
+}
+
+.contact-footer {
+    border-top-color: rgb(243 245 250 / 32%);
+}
+
+.education-marker-outline {
+    background: #0b0f19;
+}
