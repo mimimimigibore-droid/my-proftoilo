@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asinakech Gibore | CV</title>
+    <style>
+      :root { --ink: #202522; --muted: #626862; --line: #cbcfc6; --green: #c9f05b; --blue: #617ee8; --paper: #fffefa; }
+      * { box-sizing: border-box; }
+      @page { size: A4; margin: 13mm; }
+      body { margin: 0; background: #f4f2ec; color: var(--ink); font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.45; }
+      .cv { width: 210mm; min-height: 297mm; margin: 24px auto; padding: 13mm; background: var(--paper); box-shadow: 0 12px 40px rgb(32 37 34 / 12%); }
+      header { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+      h1 { margin: 0; font-size: 30pt; line-height: 1; letter-spacing: -1px; }
+      .role { margin: 8px 0 0; color: var(--blue); font-size: 12pt; font-weight: 700; }
+      .contact { margin: 0; text-align: right; font-size: 9pt; line-height: 1.7; }
+      .contact a { color: inherit; text-decoration: none; }
+      .profile { margin: 18px 0; padding: 14px 16px; border-left: 5px solid var(--green); background: #f4f2ec; }
+      .profile p { margin: 0; }
+      .layout { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 26px; }
+      h2 { margin: 0 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--line); font-size: 10pt; letter-spacing: 1.2px; text-transform: uppercase; }
+      section { margin-bottom: 18px; }
+      p { margin: 0 0 8px; }
+      .muted { color: var(--muted); }
+      .skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+      .skills li { padding: 5px 8px; border: 1px solid var(--line); font-size: 8.5pt; }
+      .education h3, .project h3 { margin: 0 0 3px; font-size: 10.5pt; }
+      .education .date, .project .type { color: var(--muted); font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.5px; }
+      .project { margin-bottom: 12px; }
+      .project:last-child { margin-bottom: 0; }
+      .project p { margin: 4px 0 0; color: var(--muted); font-size: 9pt; }
+      footer { margin-top: 18px; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 8pt; }
+      .screen-actions { width: 210mm; margin: 18px auto 0; display: flex; justify-content: space-between; gap: 12px; }
+      .screen-actions a { padding: 10px 14px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font-weight: 700; text-decoration: none; }
+      .screen-actions a:last-child { background: var(--green); }
+      @media print {
+        body { background: var(--paper); }
+        .cv { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+        .screen-actions { display: none; }
+        a { color: inherit; }
+      }
+      @media screen and (max-width: 800px) {
+        .cv, .screen-actions { width: 100%; }
+        .cv { min-height: 0; margin: 0; padding: 28px; }
+        .screen-actions { padding: 0 28px 24px; }
+        header, .layout { grid-template-columns: 1fr; }
+        .contact { text-align: left; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="screen-actions">
+      <a href="./index.html">Back to portfolio</a>
+      <a href="./Asinakech-Gibore-CV.pdf" download>Download PDF</a>
+    </div>
+    <main class="cv">
+      <header>
+        <div>
+          <h1>Asinakech Gibore</h1>
+          <p class="role">Software Engineering student</p>
+        </div>
+        <p class="contact">
+          <a href="mailto:mimgibore@gmail.com">mimgibore@gmail.com</a><br />
+          <a href="https://www.linkedin.com/in/asinakech-gibore-6a9690452">LinkedIn / Asinakech Gibore</a><br />
+          <a href="https://github.com/mimimimigibore-droid">github.com/mimimimigibore-droid</a>
+        </p>
+      </header>
+
+      <div class="profile">
+        <p>Fourth-year Software Engineering student at Mizan-Tepi University with a practical interest in web development, responsive design, and building software that solves everyday problems.</p>
+      </div>
+
+      <div class="layout">
+        <div>
+          <section>
+            <h2>Technical skills</h2>
+            <ul class="skills">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Git &amp; GitHub</li>
+              <li>Responsive web design</li>
+              <li>Programming fundamentals</li>
+            </ul>
+          </section>
+
+          <section class="education">
+            <h2>Education</h2>
+            <h3>Software Engineering</h3>
+            <p class="date">Fourth year · Current</p>
+            <p>Mizan-Tepi University</p>
+            <p class="muted">Developing knowledge in software engineering principles, programming, and practical problem-solving.</p>
+          </section>
+
+          <section>
+            <h2>Focus areas</h2>
+            <p>Website development</p>
+            <p>Responsive user interfaces</p>
+            <p>Practical problem-solving</p>
+            <p>Continuous learning</p>
+          </section>
+        </div>
+
+        <div>
+          <section>
+            <h2>Selected projects</h2>
+            <div class="project">
+              <h3>E-commerce website</h3>
+              <span class="type">Online store</span>
+              <p>An online shopping experience designed to help customers browse products and shop with ease.</p>
+            </div>
+            <div class="project">
+              <h3>Online bus ticket booking</h3>
+              <span class="type">Travel / booking</span>
+              <p>A convenient way for travelers to explore bus trips and book tickets online.</p>
+            </div>
+            <div class="project">
+              <h3>Smart crop recommendation</h3>
+              <span class="type">Agriculture / smart technology</span>
+              <p>A smart agriculture project focused on helping users find suitable crop recommendations.</p>
+            </div>
+            <div class="project">
+              <h3>MTU SIMS</h3>
+              <span class="type">Student information</span>
+              <p>A student information management system for organizing academic information and services.</p>
+            </div>
+            <div class="project">
+              <h3>MTU online voting system</h3>
+              <span class="type">Online voting</span>
+              <p>An online voting system project designed to make campus voting easier to access.</p>
+            </div>
+            <div class="project">
+              <h3>Hospital patient management system</h3>
+              <span class="type">Healthcare / management</span>
+              <p>A system focused on organizing patient information and simplifying hospital record management.</p>
+            </div>
+            <div class="project">
+              <h3>Local tourism and culture heritage platform</h3>
+              <span class="type">Tourism / culture</span>
+              <p>A platform presenting local destinations, cultural traditions, and heritage information.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2>Services</h2>
+            <p>Website development, responsive design, and targeted improvements to existing web pages.</p>
+          </section>
+        </div>
+      </div>
+
+      <footer>Asinakech Gibore · Software Engineering student · Mizan-Tepi University</footer>
+    </main>
+  </body>
+</html>

@@ -34,6 +34,8 @@ const projects = [
     visual: 'sims',
     visualTitle: 'STUDENT HUB',
     visualDetail: 'INFORMATION · SERVICES',
+    liveUrl: 'https://mimimimigibore-droid.github.io/Mtu-sims/',
+    repoUrl: 'https://github.com/mimimimigibore-droid/Mtu-sims',
   },
   {
     name: 'MTU online voting system',
@@ -42,6 +44,8 @@ const projects = [
     visual: 'voting',
     visualTitle: 'YOUR VOTE',
     visualDetail: 'CAMPUS VOTING ONLINE',
+    liveUrl: 'https://mimimimigibore-droid.github.io/MTU-Online-Student-President-Voting-System/',
+    repoUrl: 'https://github.com/mimimimigibore-droid/MTU-Online-Student-President-Voting-System',
   },
 ]
 
@@ -74,8 +78,15 @@ function App() {
     const closeOnEscape = (event) => {
       if (event.key === 'Escape') setMenuOpen(false)
     }
+    const closeAtDesktop = () => {
+      if (window.innerWidth > 850) setMenuOpen(false)
+    }
     document.addEventListener('keydown', closeOnEscape)
-    return () => document.removeEventListener('keydown', closeOnEscape)
+    window.addEventListener('resize', closeAtDesktop)
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('resize', closeAtDesktop)
+    }
   }, [])
 
   const closeMenu = () => setMenuOpen(false)
@@ -90,7 +101,7 @@ function App() {
     const body = `${message}\n\nFrom: ${name} (${email})`
     setFormStatus('Your message is ready in your email app. Please press send to finish.')
     window.setTimeout(() => {
-      window.location.href = `mailto:asinakechgibore@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      window.location.href = `mailto:mimgibore@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     }, 700)
   }
 
@@ -105,6 +116,7 @@ function App() {
           <span></span><span></span>
         </button>
         <nav className={`site-nav${menuOpen ? ' is-open' : ''}`} id="site-nav" aria-label="Main navigation">
+          <a href="#home" onClick={closeMenu}>Home</a>
           <a href="#about" onClick={closeMenu}>About</a>
           <a href="#skills" onClick={closeMenu}>Skills</a>
           <a href="#projects" onClick={closeMenu}>Projects</a>
@@ -142,9 +154,9 @@ function App() {
           <div className="section-heading reveal"><p className="eyebrow">01 <span className="eyebrow-divider">/</span> The person behind the pixels</p><h2 id="about-title">A bit about <span>me.</span></h2></div>
           <div className="about-layout">
             <div className="about-note reveal"><span className="note-mark" aria-hidden="true">“</span><p>Good work starts with curiosity: asking better questions, noticing the details, and making room for new ideas.</p><span className="note-signature">A thought I come back to</span></div>
-            <div className="about-copy reveal"><p className="about-lede">I'm Asinakech, an aspiring digital creative who loves turning ideas into clear, welcoming experiences.</p><p>I'm exploring the worlds of design and technology one project at a time. I enjoy learning how things work, finding the simple idea inside a complicated problem, and making things that feel considered.</p><p>This portfolio is a snapshot of what I'm learning and where I'm headed. There's always more to discover, and that's the part I like most.</p><a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
+            <div className="about-copy reveal"><p className="about-lede">I'm Asinakech Gibore, a fourth-year Software Engineering student at Mizan-Tepi University.</p><p>My studies and personal projects have helped me build a practical foundation in programming, problem-solving, and web development.</p><p>I enjoy understanding how things work and turning that knowledge into responsive, useful digital experiences.</p><a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a></div>
           </div>
-          <div className="about-stats reveal" aria-label="A few things about Asinakech"><div><span className="stat-number">01</span><span className="stat-label">Always learning</span></div><div><span className="stat-number">∞</span><span className="stat-label">Ideas in progress</span></div><div><span className="stat-number">100%</span><span className="stat-label">Curiosity powered</span></div></div>
+          <div className="about-stats reveal" aria-label="A few things about Asinakech"><div><span className="stat-number">04</span><span className="stat-label">Fourth study year</span></div><div><span className="stat-number">SE</span><span className="stat-label">Software Engineering</span></div><div><span className="stat-number">MTU</span><span className="stat-label">Mizan-Tepi University</span></div></div>
         </section>
 
         <section className="skills section-shell section-pad" id="skills" aria-labelledby="skills-title">
@@ -167,7 +179,14 @@ function App() {
                 <div className="project-meta"><span>{String(index + 1).padStart(2, '0')} — PROJECT</span><span>{project.category}</span></div>
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
-                <a className="project-link" href="#contact">Discuss this project <span aria-hidden="true">↗</span></a>
+                {project.liveUrl || project.repoUrl ? (
+                  <div className="project-actions">
+                    {project.liveUrl && <a className="project-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span></a>}
+                    {project.repoUrl && <a className="project-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
+                  </div>
+                ) : (
+                  <a className="project-link" href="#contact">Discuss this project <span aria-hidden="true">↗</span></a>
+                )}
               </article>
             ))}
           </div>
@@ -175,11 +194,11 @@ function App() {
 
         <section className="education section-shell section-pad" id="education" aria-labelledby="education-title">
           <div className="section-heading reveal"><p className="eyebrow">04 <span className="eyebrow-divider">/</span> The learning never stops</p><h2 id="education-title">Always in <span>progress.</span></h2></div>
-          <div className="education-layout"><p className="education-intro reveal">Every new skill starts somewhere. I'm building my knowledge through hands-on practice, new ideas, and the occasional happy accident.</p><div><div className="education-entry reveal"><span className="education-marker" aria-hidden="true"></span><div><span className="education-date">RIGHT NOW</span><h3>Independent learning</h3><p>Exploring design and web development through personal projects and practice.</p></div><span className="education-tag">ONGOING</span></div><div className="education-entry reveal"><span className="education-marker education-marker-outline" aria-hidden="true"></span><div><span className="education-date">NEXT CHAPTER</span><h3>Room to grow</h3><p>New subjects, new challenges, and plenty more to learn along the way.</p></div><span className="education-tag">UP NEXT</span></div></div></div>
+          <div className="education-layout"><p className="education-intro reveal">I am combining university study with practical projects and continuous learning in software engineering and web development.</p><div><div className="education-entry reveal"><span className="education-marker" aria-hidden="true"></span><div><span className="education-date">FOURTH YEAR · CURRENT</span><h3>Software Engineering</h3><p>Mizan-Tepi University</p><p>Developing knowledge in programming, software principles, and practical problem-solving.</p></div><span className="education-tag">IN PROGRESS</span></div><div className="education-entry reveal"><span className="education-marker education-marker-outline" aria-hidden="true"></span><div><span className="education-date">ALONGSIDE MY DEGREE</span><h3>Independent learning</h3><p>Building personal web projects and strengthening my technical skills.</p></div><span className="education-tag">ONGOING</span></div></div></div>
         </section>
 
         <section className="contact section-shell" id="contact" aria-labelledby="contact-title">
-          <div className="contact-top reveal"><p className="eyebrow">05 <span className="eyebrow-divider">/</span> Have something in mind?</p><h2 id="contact-title">Let's make<br /><span>something good.</span></h2><p>Questions, ideas, or a kind hello: my inbox is open.</p><div className="contact-links" aria-label="Direct contact options"><a href="mailto:asinakechgibore@gmail.com">asinakechgibore@gmail.com <span aria-hidden="true">↗</span></a><a href="https://t.me/AsitWebdeveloper" target="_blank" rel="noopener noreferrer">Telegram — @AsitWebdeveloper <span aria-hidden="true">↗</span></a><a href="https://t.me/AsitSoftwareTechnology" target="_blank" rel="noopener noreferrer">Telegram — @AsitSoftwareTechnology <span aria-hidden="true">↗</span></a></div></div>
+          <div className="contact-top reveal"><p className="eyebrow">05 <span className="eyebrow-divider">/</span> Have something in mind?</p><h2 id="contact-title">Let's make<br /><span>something good.</span></h2><p>Questions, ideas, collaborations, or a friendly hello: my inbox is open.</p><div className="contact-links" aria-label="Direct contact options"><a href="mailto:mimgibore@gmail.com">mimgibore@gmail.com <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/asinakech-gibore-6a9690452" target="_blank" rel="noopener noreferrer">LinkedIn — Asinakech Gibore <span aria-hidden="true">↗</span></a><a href="https://github.com/mimimimigibore-droid" target="_blank" rel="noopener noreferrer">GitHub — mimimimigibore-droid <span aria-hidden="true">↗</span></a></div></div>
           <form className="contact-form reveal" onSubmit={handleSubmit}><label htmlFor="contact-name">Your name</label><input id="contact-name" name="name" type="text" placeholder="Name" autoComplete="name" required /><label htmlFor="contact-email">Your email</label><input id="contact-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required /><label htmlFor="contact-message">A little about your idea</label><textarea id="contact-message" name="message" rows="3" placeholder="Write a message..." required></textarea><button className="button button-light" type="submit">Send message <span aria-hidden="true">↗</span></button><p className="form-status" aria-live="polite">{formStatus}</p></form>
           <div className="contact-footer"><span>ASINAKECH <span className="hero-period">.</span></span><a href="#home">Back to top ↑</a><span>MADE WITH CURIOSITY</span></div>
         </section>

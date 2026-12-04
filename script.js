@@ -56,7 +56,7 @@ if (contactForm) {
     const formData = new FormData(contactForm);
     const subject = `Portfolio message from ${formData.get("name")}`;
     const body = `${formData.get("message")}\n\nFrom: ${formData.get("name")} (${formData.get("email")})`;
-    const recipient = "asinakechgibore@gmail.com";
+    const recipient = "mimgibore@gmail.com";
 
     formStatus.textContent = "Your message is ready in your email app. Please press send to finish.";
     window.setTimeout(() => {
