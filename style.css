@@ -918,7 +918,8 @@ transform: rotate(360deg); } }
      padding-left: 0;
      border-left: 0; }
   .project-grid {
-    gap: 0.9rem; }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem; }
   .project-art {
     min-height: 170px; }
   .service-grid {
@@ -947,7 +948,7 @@ transform: rotate(360deg); } }
       padding-bottom: 5rem; }
   .hero h1 {
     margin-top: 1.2rem;
-    font-size: clamp(4.3rem, 19vw, 7rem); }
+    font-size: clamp(3.5rem, 17vw, 5.5rem); }
   .hero-role {
      font-size: 1.05rem; }
   .hero-lede {
@@ -1051,6 +1052,48 @@ transform: rotate(360deg); } }
   .site-footer {
     flex-wrap: wrap;
      font-size: 0.62rem; }
+}
+
+@media (max-width: 480px) {
+  :root { --page-gutter: 1rem; }
+  .site-header { padding-inline: var(--page-gutter); }
+  .hero { padding-top: 7.25rem; }
+  .hero h1 { font-size: clamp(3.2rem, 16vw, 4.2rem); }
+  .hero-actions { align-items: stretch; flex-direction: column; }
+  .hero-actions .button { width: 100%; }
+  .hero-actions .text-link { min-height: 2.75rem; }
+  .hero-art { aspect-ratio: 1; }
+  .hero-side-note, .scroll-cue { display: none; }
+  .section-heading h2, .cv-panel h2 { overflow-wrap: anywhere; }
+  .about-facts { grid-template-columns: 1fr; }
+  .about-facts > div,
+  .about-facts > div + div,
+  .about-facts > div:nth-child(3) {
+    padding: 0.35rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line); }
+  .about-facts > div:last-child { border-bottom: 0; }
+  .skill-row {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    align-items: start; }
+  .skill-type {
+    grid-column: 2;
+    margin-top: 0.15rem;
+    text-align: left; }
+  .project-grid { grid-template-columns: 1fr; }
+  .project-meta,
+  .project-actions { flex-wrap: wrap; }
+  .project-card h3 { line-height: 1.25; }
+  .contact-links { flex-direction: column; }
+  .contact-links a { width: 100%; }
+  .contact-footer {
+    align-items: flex-start;
+    flex-direction: column; }
+  .contact-footer > span:last-child { text-align: left; }
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem; }
 }
 
 .contact-form input,
