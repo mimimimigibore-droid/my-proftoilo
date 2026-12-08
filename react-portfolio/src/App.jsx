@@ -7,7 +7,7 @@ const projects = [
     category: 'STUDENT INFORMATION',
     description: 'A student information management system concept for organizing academic information and services.',
     role: 'Full-Stack Developer',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
+    technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
     highlight: 'Centralized student information',
     visual: 'sims',
     visualTitle: 'STUDENT HUB',
@@ -20,7 +20,7 @@ const projects = [
     category: 'ONLINE VOTING',
     description: 'An online voting system project designed to make campus voting easier to access.',
     role: 'Full-Stack Developer',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
+    technologies: ['HTML', 'CSS', 'TypeScript', 'React'],
     highlight: 'Secure, accessible voting flow',
     visual: 'voting',
     visualTitle: 'YOUR VOTE',
@@ -33,7 +33,7 @@ const projects = [
     category: 'FREELANCER MARKETPLACE',
     description: 'A web platform for connecting freelancers with clients, posting jobs, and collaborating online.',
     role: 'Frontend Developer',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
+    technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
     highlight: 'Connects talent with opportunities',
     visual: 'shop',
     visualTitle: 'FIND TALENT',
@@ -59,7 +59,7 @@ const projects = [
     category: 'JOBS / EMPLOYMENT',
     description: 'A web platform designed to connect Ethiopian job seekers with employers and available opportunities.',
     role: 'Full-Stack Developer',
-    technologies: ['React', 'Node.js', 'MongoDB'],
+    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
     highlight: 'Reduces barriers to job discovery',
     visual: 'crop',
     visualTitle: 'FIND A JOB',
@@ -198,11 +198,15 @@ function App() {
                 ['HTML5 & CSS3', 'FRONTEND'],
                 ['JavaScript', 'PROGRAMMING'],
                 ['React.js', 'FRONTEND'],
+                ['TypeScript', 'TYPE-SAFE JAVASCRIPT'],
                 ['Node.js & Express.js', 'BACKEND'],
+                ['PHP', 'SERVER-SIDE'],
+                ['MySQL', 'DATABASE'],
                 ['MongoDB', 'DATABASE'],
                 ['Python', 'AI / ML'],
                 ['Git & GitHub', 'VERSION CONTROL'],
                 ['Responsive Design', 'UX / UI'],
+                ['REST APIs', 'INTEGRATION'],
                 ['Problem Solving', 'SOFTWARE ENGINEERING'],
               ].map(([name, type], index) => (
                 <div className="skill-row" key={name}>
@@ -212,6 +216,12 @@ function App() {
                 </div>
               ))}
             </div>
+          </div>
+          <div className="capabilities-grid reveal" aria-label="Project-built capabilities">
+            <div><span>01</span><h3>Responsive Interfaces</h3><p>Accessible layouts built with HTML, CSS, JavaScript, React, and TypeScript.</p></div>
+            <div><span>02</span><h3>Full-Stack Applications</h3><p>Frontend experiences connected to PHP, MySQL, Node.js, Express.js, and MongoDB systems.</p></div>
+            <div><span>03</span><h3>Interactive Experiences</h3><p>Browser games and dynamic campus tools with real-time user interactions.</p></div>
+            <div><span>04</span><h3>Data-Driven Platforms</h3><p>Database-backed student, voting, marketplace, and job-search project capabilities.</p></div>
           </div>
           <div className="skills-foot reveal"><span>BUILDING WITH PURPOSE</span><span className="skills-foot-line"></span><span>LEARNING CONTINUOUSLY</span></div>
         </section>
