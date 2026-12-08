@@ -179,7 +179,6 @@ function App() {
           </div>
           <div className="hero-art reveal" aria-label="Colorful abstract artwork">
             <div className="art-grid"></div>
-            <span className="art-index">01 / 06</span>
             <div className="art-sun"></div>
             <div className="art-disc"></div>
             <div className="art-letter" aria-hidden="true">A</div>
